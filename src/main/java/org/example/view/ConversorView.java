@@ -8,24 +8,38 @@ public class ConversorView implements View{
     ConversorViewModel conversorViewModel;
     InputHandler inputHandler;
     OutputHandler outputHandler;
+    ScreenManager screenManager;
 
 
-    public ConversorView(ConversorViewModel conversorViewModel, InputHandler inputHandler, OutputHandler outputHandler) {
+    public ConversorView(ConversorViewModel conversorViewModel,
+                         InputHandler inputHandler,
+                         OutputHandler outputHandler,
+                         ScreenManager screenManager) {
         this.conversorViewModel = conversorViewModel;
         this.inputHandler = inputHandler;
         this.outputHandler = outputHandler;
+        this.screenManager = screenManager;
     }
 
     @Override
     public boolean render() {
-        buildTitle(conversorViewModel.getTitle());
 
-        buildOptions(conversorViewModel.getOptions());
+        String choice = buildMenu(conversorViewModel.getOptions(),
+                "Conversor",
+                "Em breve");
 
         buildLines();
 
-        int choice = inputHandler.readInt();
-
-        return false;
+        return switch (choice) {
+            case "EXIT" -> false;
+            case "BASIC_CONVERTER" -> {
+                outputHandler.writeLn("Em Breve");
+                yield true;
+            }
+            default -> {
+                outputHandler.writeLn("Opção invalida");
+                yield true;
+            }
+        };
     }
 }

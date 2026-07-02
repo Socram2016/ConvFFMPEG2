@@ -20,6 +20,7 @@ public class Main {
 
             screenManager.navigateTo(mainMenuView);
             screenManager.start();
+            //screenManager.close();
 
         } catch (Exception e) {
             throw new RuntimeException(e);

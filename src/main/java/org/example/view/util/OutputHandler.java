@@ -28,4 +28,5 @@ public class OutputHandler extends JLineConfig {
         terminal.flush();
     }
 
+
 }

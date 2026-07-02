@@ -6,7 +6,7 @@ public class InputHandler extends JLineConfig {
 
     public InputHandler() {}
 
-    public int readInt() {
+    /*public int readInt() {
         String input = reader.readLine("> ");
 
         try {
@@ -20,6 +20,6 @@ public class InputHandler extends JLineConfig {
 
     public String readString(String prompt) {
         return "";
-    }
+    }*/
 
 }

@@ -43,6 +43,16 @@
             <artifactId>jline</artifactId>
             <version>3.30.0</version>
         </dependency>
+        <dependency>
+            <groupId>org.jline</groupId>
+            <artifactId>jline-console-ui</artifactId>
+            <version>3.30.0</version>
+        </dependency>
+        <dependency>
+            <groupId>org.jline</groupId>
+            <artifactId>jline-terminal-jna</artifactId>
+            <version>3.26.0</version>
+        </dependency>
     </dependencies>
 
 
