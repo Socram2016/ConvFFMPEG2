@@ -1,4 +1,6 @@
-package org.example.view;
+package org.example.Navigation;
+
+import org.example.view.View;
 
 import java.util.Stack;
 
@@ -23,7 +25,4 @@ public class ScreenManager {
             if (!shouldContinue) goBack();
         }
     }
-
-
-
 }

@@ -1,23 +1,25 @@
 package org.example.view;
 
+import org.example.Navigation.ScreenManager;
 import org.example.view.util.InputHandler;
 import org.example.view.util.OutputHandler;
+import org.example.viewmodel.BasicConverterViewModel;
 import org.example.viewmodel.ConversorViewModel;
 
 public class ConversorView implements View{
     ConversorViewModel conversorViewModel;
-    InputHandler inputHandler;
     OutputHandler outputHandler;
+    InputHandler inputHandler;
     ScreenManager screenManager;
 
 
     public ConversorView(ConversorViewModel conversorViewModel,
-                         InputHandler inputHandler,
                          OutputHandler outputHandler,
+                         InputHandler inputHandler,
                          ScreenManager screenManager) {
         this.conversorViewModel = conversorViewModel;
-        this.inputHandler = inputHandler;
         this.outputHandler = outputHandler;
+        this.inputHandler = inputHandler;
         this.screenManager = screenManager;
     }
 
@@ -25,15 +27,19 @@ public class ConversorView implements View{
     public boolean render() {
 
         String choice = buildMenu(conversorViewModel.getOptions(),
-                "Conversor",
-                "Em breve");
-
-        buildLines();
+                "CONVERTER",
+                conversorViewModel.getTitle());
 
         return switch (choice) {
             case "EXIT" -> false;
             case "BASIC_CONVERTER" -> {
-                outputHandler.writeLn("Em Breve");
+                BasicConverterViewModel basicConverterViewModel = new BasicConverterViewModel();
+                BasicConverterView basicConverterView = new BasicConverterView(
+                        basicConverterViewModel,
+                        outputHandler,
+                        inputHandler,
+                        screenManager);
+                screenManager.navigateTo(basicConverterView);
                 yield true;
             }
             default -> {

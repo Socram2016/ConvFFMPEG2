@@ -1,7 +1,7 @@
 package org.example.view.util;
+
 import org.jline.reader.LineReader;
 import org.jline.reader.LineReaderBuilder;
-
 import org.jline.terminal.Terminal;
 import org.jline.terminal.TerminalBuilder;
 
@@ -11,13 +11,11 @@ public class JLineConfig implements AutoCloseable {
     static Terminal terminal;
     static LineReader reader;
 
-
     static {
         try {
             terminal = TerminalBuilder.builder().system(true).build();
             terminal.enterRawMode();
-            System.out.println(terminal.getClass().getSimpleName());
-            //terminal = TerminalBuilder.builder().system(true).build();
+
             reader = LineReaderBuilder.builder().terminal(terminal).build();
         } catch (
                 IOException e) {
@@ -28,10 +26,20 @@ public class JLineConfig implements AutoCloseable {
 
     }
 
+    public static void closeTerminal() throws IOException {
+        if (terminal != null) {
+            terminal.close();
+        }
+    }
+
     @Override
     public void close() throws Exception {
         terminal.close();
     }
 
-    public Terminal getTerminal() {return terminal;}
+    public Terminal getTerminal() {
+        return terminal;
+    }
+
+
 }
