@@ -1,30 +1,24 @@
 package org.example.view;
 
 import org.example.Navigation.ScreenManager;
-import org.example.view.util.Handlers.IOHandler;
 import org.example.viewmodel.BasicConverterViewModel;
-import org.example.viewmodel.ConversorViewModel;
+import org.example.viewmodel.MenuConversorViewModel;
 
-public class ConversorView implements View{
-    ConversorViewModel conversorViewModel;
-    IOHandler ioHandler;
+public class MenuConversorView implements View{
+    MenuConversorViewModel menuConversorViewModel;
     ScreenManager screenManager;
 
 
-    public ConversorView(ConversorViewModel conversorViewModel,
-                         IOHandler ioHandler,
-                         ScreenManager screenManager) {
-        this.conversorViewModel = conversorViewModel;
-        this.ioHandler = ioHandler;
+    public MenuConversorView(MenuConversorViewModel menuConversorViewModel,
+                             ScreenManager screenManager) {
+        this.menuConversorViewModel = menuConversorViewModel;
         this.screenManager = screenManager;
     }
 
     @Override
     public boolean render() {
 
-        String choice = buildMenu(conversorViewModel.getOptions(),
-                "CONVERTER",
-                conversorViewModel.getTitle());
+        String choice = ioHandler.out().buildMenu(menuConversorViewModel, screenLength);
 
         return switch (choice) {
             case "EXIT" -> false;
@@ -32,13 +26,12 @@ public class ConversorView implements View{
                 BasicConverterViewModel basicConverterViewModel = new BasicConverterViewModel();
                 BasicConverterView basicConverterView = new BasicConverterView(
                         basicConverterViewModel,
-                        ioHandler,
                         screenManager);
                 screenManager.navigateTo(basicConverterView);
                 yield true;
             }
             default -> {
-                outputHandler.writeLn("Opção invalida");
+                ioHandler.out().writeLn("Opção invalida");
                 yield true;
             }
         };

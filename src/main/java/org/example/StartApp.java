@@ -17,7 +17,7 @@ public class StartApp {
         try (IOHandler ioHandler = new IOHandler()) {
 
             ScreenManager screenManager = new ScreenManager();
-            MainMenuView mainMenuView = getMainMenuView(ioHandler, screenManager);
+            MainMenuView mainMenuView = getMainMenuView(screenManager);
             DirectoryUtils directoryUtils = new DirectoryUtils();
             Path internalFiles = directoryUtils.getInternalFilePath();
 
@@ -34,12 +34,11 @@ public class StartApp {
         }
     }
 
-    private static MainMenuView getMainMenuView(IOHandler ioHandler, ScreenManager screenManager) {
+    private static MainMenuView getMainMenuView(ScreenManager screenManager) {
         MainMenuViewModel mainMenuViewModel = new MainMenuViewModel();
 
         return new MainMenuView(
                 mainMenuViewModel,
-                ioHandler,
                 screenManager);
     }
 

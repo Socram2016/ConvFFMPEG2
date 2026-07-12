@@ -3,6 +3,7 @@ package org.example.view.util.Handlers;
 import org.example.model.ListItem;
 import org.example.view.util.DirectoryUtils;
 import org.example.view.util.FileUtils;
+import org.example.viewmodel.ViewModel;
 import org.jline.consoleui.prompt.ConsolePrompt;
 import org.jline.consoleui.prompt.PromptResultItemIF;
 import org.jline.consoleui.prompt.builder.ListPromptBuilder;
@@ -13,6 +14,8 @@ import org.jline.utils.AttributedStyle;
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
+
+import static org.example.view.View.ioHandler;
 
 public class OutputHandler extends JLineConfig {
 
@@ -51,7 +54,7 @@ public class OutputHandler extends JLineConfig {
     public String buildMenu(List<ListItem> list,
                             String listName,
                             String message,
-                            int screenLength) throws IOException {
+                            int screenLength) {
 
         String centerTittle = buildTitle(message, screenLength);
 
@@ -66,13 +69,32 @@ public class OutputHandler extends JLineConfig {
 
         listBuilder.addPrompt();
 
-        Map<String, PromptResultItemIF> result = prompt.prompt(builder.build());
-        return result.get(listName).getResult();
+        try {
+            Map<String, PromptResultItemIF> result = prompt.prompt(builder.build());
+            return result.get(listName).getResult();
+        } catch (Exception e) {
+            ioHandler.out().writeErr("Erro ao construir o Menu: ", e);
+        }
 
+        return "EXIT";
     }
 
-    public String buildOptions(String message, int screenLength) throws IOException {
-        String listName = "FileList";
+    public String buildMenu(ViewModel model,
+                            int screenLength) {
+
+        return buildMenu(model.getOptions(),
+                model.getTittle(),
+                model.getTittle(),
+                screenLength
+        );
+    }
+
+
+    public String buildFileOptions(ViewModel model, int screenLength) {
+
+
+        String listName = model.getTittle();
+        String message = model.getTittle();
         DirectoryUtils directoryUtils = new DirectoryUtils();
         FileUtils fileUtils = new FileUtils();
 
@@ -91,17 +113,23 @@ public class OutputHandler extends JLineConfig {
 
         ListPromptBuilder listBuilder = builder.createListPrompt().name(listName).message(centerTittle);
 
-        if (directoryEmpty) {
-            listBuilder.newItem("EXIT").text("Voltar").add();
-        } else {
+        listBuilder.newItem("EXIT").text("Voltar").add();
+
+        if (!directoryEmpty) {
             for (String file : files) {
                 listBuilder.newItem(file).text(file).add();
             }
         }
 
         listBuilder.addPrompt();
-        Map<String, PromptResultItemIF> result = prompt.prompt(builder.build());
-        return result.get(listName).getResult();
+        try {
+            Map<String, PromptResultItemIF> result = prompt.prompt(builder.build());
+            return result.get(listName).getResult();
+        } catch (IOException e) {
+            ioHandler.out().writeErr("Erro ao listar os arquivos: ", e);
+        }
+
+        return "EXIT";
     }
 
 

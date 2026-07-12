@@ -1,30 +1,51 @@
 package org.example.view;
 
 import org.example.Navigation.ScreenManager;
-import org.example.view.util.Handlers.IOHandler;
 import org.example.viewmodel.BasicConverterViewModel;
-import java.io.IOException;
 
-public class BasicConverterView implements View{
+public class BasicConverterView implements View {
     BasicConverterViewModel basicConverterViewModel;
-    IOHandler ioHandler;
     ScreenManager screenManager;
 
     public BasicConverterView(BasicConverterViewModel basicConverterViewModel,
-                              IOHandler ioHandler,
                               ScreenManager screenManager) {
         this.basicConverterViewModel = basicConverterViewModel;
-        this.ioHandler = ioHandler;
         this.screenManager = screenManager;
     }
 
     @Override
     public boolean render() {
-        try {
-            String fileInput = outputHandler.buildOptions("Escolha o arquivo" ,screenLength);
-        } catch (IOException e) {
-            outputHandler.writeErr("Erro ao Conseguir lista de arquivos: ", e);
-        }
-        return  false;
+
+        String inputFile = ioHandler.out().buildFileOptions(basicConverterViewModel, screenLength);
+
+        String choice = ioHandler.out().buildMenu(basicConverterViewModel, screenLength);
+
+        return switch (choice) {
+            case "EXIT" -> false;
+
+            case "CHANGE_FORMAT" -> {
+                String format = "";
+
+                switch (basicConverterViewModel.getType(inputFile)) {
+                    case "IMAGE" -> {
+                        format = ioHandler.out().buildMenu(basicConverterViewModel.getFormats(),
+                                "FORMATS",
+                                "Escolha o formato",
+                                screenLength);
+
+                    }
+                    case "VIDEO" -> {}
+                }
+
+
+                basicConverterViewModel.changeFormat(inputFile, format);
+
+                yield false;
+            }
+            default -> {
+                ioHandler.out().writeLn("Opção invalida.");
+                yield true;
+            }
+        };
     }
 }
