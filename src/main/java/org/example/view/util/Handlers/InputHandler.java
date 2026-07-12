@@ -1,4 +1,4 @@
-package org.example.view.util;
+package org.example.view.util.Handlers;
 
 public class InputHandler extends JLineConfig {
 

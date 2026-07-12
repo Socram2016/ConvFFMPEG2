@@ -1,7 +1,7 @@
 package org.example.view;
 
 import org.example.model.ListItem;
-import org.example.view.util.OutputHandler;
+import org.example.view.util.Handlers.OutputHandler;
 
 import java.util.List;
 

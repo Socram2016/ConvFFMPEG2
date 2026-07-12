@@ -1,26 +1,22 @@
 package org.example.view;
 
 import org.example.Navigation.ScreenManager;
-import org.example.view.util.InputHandler;
-import org.example.view.util.OutputHandler;
+import org.example.view.util.Handlers.IOHandler;
 import org.example.viewmodel.ConversorViewModel;
 import org.example.viewmodel.MainMenuViewModel;
 
 
 public class MainMenuView implements View {
     private final MainMenuViewModel mainMenuViewModel;
-    private final OutputHandler outputHandler;
-    private final InputHandler inputHandler;
+    private final IOHandler ioHandler;
     private final ScreenManager screenManager;
 
     public MainMenuView(MainMenuViewModel mainMenuViewModel,
-                        OutputHandler outputHandler,
-                        InputHandler inputHandler,
+                        IOHandler ioHandler,
                         ScreenManager screenManager) {
 
         this.mainMenuViewModel = mainMenuViewModel;
-        this.outputHandler = outputHandler;
-        this.inputHandler = inputHandler;
+        this.ioHandler = ioHandler;
         this.screenManager = screenManager;
     }
 
@@ -40,8 +36,7 @@ public class MainMenuView implements View {
                 ConversorViewModel conversorViewModel = new ConversorViewModel();
                 ConversorView conversorView = new ConversorView(
                         conversorViewModel,
-                        outputHandler,
-                        inputHandler,
+                        ioHandler,
                         screenManager);
                 screenManager.navigateTo(conversorView);
                 yield true;

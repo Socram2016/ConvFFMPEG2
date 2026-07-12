@@ -1,4 +1,4 @@
-package org.example.view.util;
+package org.example.view.util.Handlers;
 
 import org.jline.reader.LineReader;
 import org.jline.reader.LineReaderBuilder;

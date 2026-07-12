@@ -1,25 +1,20 @@
 package org.example.view;
 
 import org.example.Navigation.ScreenManager;
-import org.example.view.util.InputHandler;
-import org.example.view.util.OutputHandler;
+import org.example.view.util.Handlers.IOHandler;
 import org.example.viewmodel.BasicConverterViewModel;
-
 import java.io.IOException;
 
 public class BasicConverterView implements View{
     BasicConverterViewModel basicConverterViewModel;
-    OutputHandler outputHandler;
-    InputHandler inputHandler;
+    IOHandler ioHandler;
     ScreenManager screenManager;
 
     public BasicConverterView(BasicConverterViewModel basicConverterViewModel,
-                              OutputHandler outputHandler,
-                              InputHandler inputHandler,
+                              IOHandler ioHandler,
                               ScreenManager screenManager) {
         this.basicConverterViewModel = basicConverterViewModel;
-        this.outputHandler = outputHandler;
-        this.inputHandler = inputHandler;
+        this.ioHandler = ioHandler;
         this.screenManager = screenManager;
     }
 

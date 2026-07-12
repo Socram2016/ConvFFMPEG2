@@ -1,25 +1,21 @@
 package org.example.view;
 
 import org.example.Navigation.ScreenManager;
-import org.example.view.util.InputHandler;
-import org.example.view.util.OutputHandler;
+import org.example.view.util.Handlers.IOHandler;
 import org.example.viewmodel.BasicConverterViewModel;
 import org.example.viewmodel.ConversorViewModel;
 
 public class ConversorView implements View{
     ConversorViewModel conversorViewModel;
-    OutputHandler outputHandler;
-    InputHandler inputHandler;
+    IOHandler ioHandler;
     ScreenManager screenManager;
 
 
     public ConversorView(ConversorViewModel conversorViewModel,
-                         OutputHandler outputHandler,
-                         InputHandler inputHandler,
+                         IOHandler ioHandler,
                          ScreenManager screenManager) {
         this.conversorViewModel = conversorViewModel;
-        this.outputHandler = outputHandler;
-        this.inputHandler = inputHandler;
+        this.ioHandler = ioHandler;
         this.screenManager = screenManager;
     }
 
@@ -36,8 +32,7 @@ public class ConversorView implements View{
                 BasicConverterViewModel basicConverterViewModel = new BasicConverterViewModel();
                 BasicConverterView basicConverterView = new BasicConverterView(
                         basicConverterViewModel,
-                        outputHandler,
-                        inputHandler,
+                        ioHandler,
                         screenManager);
                 screenManager.navigateTo(basicConverterView);
                 yield true;
