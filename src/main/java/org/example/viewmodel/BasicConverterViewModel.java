@@ -32,18 +32,7 @@ public class BasicConverterViewModel implements ViewModel {
                 new ListItem("tiff", "TIFF"),
                 new ListItem("avif", "AVIF"),
                 new ListItem("ico", "ICO"),
-                new ListItem("heic", "HEIC"),
-                new ListItem("raw", "RAW"),
-                new ListItem("psd", "PSD"),
-                new ListItem("eps", "EPS"),
-                new ListItem("pdf", "PDF"),
-                new ListItem("nef", "NEF"),
-                new ListItem("cr2", "CR2"),
-                new ListItem("arw", "ARW"),
-                new ListItem("dng", "DNG"),
-                new ListItem("jp2", "JP2"),
-                new ListItem("pcx", "PCX"),
-                new ListItem("tga", "TGA")
+                new ListItem("jpg", "JPG")
         );
     }
 
