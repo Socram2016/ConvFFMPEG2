@@ -3,19 +3,46 @@ package org.example.model;
 import org.example.view.util.DirectoryUtils;
 import org.example.view.util.Handlers.IOHandler;
 
-import java.io.InputStream;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
-import java.util.Scanner;
 import java.util.concurrent.CompletableFuture;
 
 public class Converter {
 
-    public void changeImageFormat(String fileInput, String format) {
-        IOHandler ioHandler = new IOHandler();
+    public void changeImageFormat(String inputFile, String format) {
+
+        String fileName = getFileName(inputFile);
+        String fileOutput = fileName + "." + format;
+        List<String> params = buildParams("IMAGE", new String[]{inputFile, fileOutput});
+
 
         CompletableFuture<Void> future = CompletableFuture.runAsync(
-                () -> convert(fileInput, format));
+                () -> convert(params));
+
+        System.out.println("\u001B[?1049l");
+        System.out.print("\u001B[H\u001B[2J\u001B[3J");
+
+        animation(future);
+    }
+
+    public void changeVideoFormat(String inputFile, String format) {
+        String fileName = getFileName(inputFile);
+        String fileOutput = fileName + "." + format;
+        List<String> params = buildParams("VIDEO", new String[]{inputFile, fileOutput});
+
+
+        CompletableFuture<Void> future = CompletableFuture.runAsync(
+                () -> convert(params));
+
+        System.out.println("\u001B[?1049l");
+        System.out.print("\u001B[H\u001B[2J\u001B[3J");
+
+        animation(future);
+    }
+
+    private void animation(CompletableFuture<Void> future) {
+        IOHandler ioHandler = new IOHandler();
 
         String[] symbols = new String[]{
                 "[*   ]",
@@ -25,11 +52,8 @@ public class Converter {
         };
         int i = 0;
 
-        System.out.println("\u001B[?1049l");
-        System.out.print("\u001B[H\u001B[2J\u001B[3J");
-
         while (!future.isDone()) {
-            ioHandler.out().writeLn("\r" + symbols[i % symbols.length]);
+            ioHandler.out().write("\rConvertendo: " + symbols[i % symbols.length]);
             i++;
 
             try {
@@ -40,33 +64,20 @@ public class Converter {
         }
     }
 
-    private void convert(String fileInput, String format) {
+    private void convert(List<String> params) {
         DirectoryUtils directoryUtils = new DirectoryUtils();
-        String fileName = getFileName(fileInput);
-        String fileOutput = fileName + "." + format;
 
         try {
-            List<String> params;
-
-            if (format.equalsIgnoreCase("ico")) {
-                params = buildParams(new String[]{fileInput, "-vf", "scale=256:256", fileOutput});
-            } else {
-                params = buildParams(new String[]{fileInput, fileOutput});
-            }
 
             ProcessBuilder pb = new ProcessBuilder(params);
 
             pb.directory(directoryUtils.getInternalFilePath().toFile());
 
-            InputStream inputStream = pb.start().getErrorStream();
-
-            Scanner scanner = new Scanner(inputStream);
-            scanner.useDelimiter("\r|\n");
-
             pb.redirectErrorStream(true);
 
             Process process = pb.start();
 
+            process.waitFor();
 
         } catch (Exception e) {
             throw new RuntimeException(e);
@@ -87,11 +98,45 @@ public class Converter {
         return inputFileName.toString();
     }
 
-    private List<String> buildParams(String[] input) {
+    private List<String> buildParams(String typeInput, String[] input) {
+        boolean isImage = typeInput.equalsIgnoreCase("IMAGE");
+        boolean outputIco = getFormat(input[input.length-1]).equalsIgnoreCase(".ico");
+
+        boolean isVideo = typeInput.equalsIgnoreCase("VIDEO");
+        boolean output3gp = getFormat(input[input.length-1]).equalsIgnoreCase(".3gp");
+
         List<String> result = new ArrayList<>();
+
         result.add("ffmpeg");
         result.add("-i");
+
+        if (isImage && outputIco) {
+            result.add(input[0]);
+            result.add("-vf");
+            result.add("scale=256:256");
+            result.addAll(List.of(Arrays.copyOfRange(input, 1, input.length)));
+            return result;
+        }
+
+        if (isVideo && output3gp) {
+            result.add(input[0]);
+            result.add("-c:v");
+            result.add("libx264");
+            result.add("-c:a");
+            result.add("aac");
+            result.addAll(List.of(Arrays.copyOfRange(input, 1, input.length)));
+            return result;
+        }
+
         result.addAll(List.of(input));
         return result;
+
     }
+
+    private String getFormat(String file) {
+        StringBuilder sb = new StringBuilder(file);
+        int index = sb.lastIndexOf(".");
+        return sb.delete(0, index).toString();
+    }
+
 }

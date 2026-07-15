@@ -19,7 +19,7 @@ import static org.example.view.View.ioHandler;
 
 public class OutputHandler extends JLineConfig {
 
-    public static void write(String s) {
+    public void write(String s) {
         terminal.writer().write(s);
         terminal.flush();
     }
@@ -30,7 +30,10 @@ public class OutputHandler extends JLineConfig {
     }
 
     public void writeErr(String err, Exception e) {
-        AttributedString redText = new AttributedString(err, AttributedStyle.DEFAULT.foreground(AttributedStyle.RED));
+        AttributedString redText =
+                new AttributedString(err,
+                AttributedStyle.DEFAULT.foreground(AttributedStyle.RED));
+
         redText.println(terminal);
         terminal.writer().println(e.getMessage());
         terminal.flush();
@@ -61,10 +64,15 @@ public class OutputHandler extends JLineConfig {
         ConsolePrompt prompt = new ConsolePrompt(getTerminal());
         PromptBuilder builder = prompt.getPromptBuilder();
 
-        ListPromptBuilder listBuilder = builder.createListPrompt().name(listName).message(centerTittle);
+        ListPromptBuilder listBuilder =
+                builder.createListPrompt()
+                        .name(listName)
+                        .message(centerTittle);
 
         for (ListItem item : list) {
-            listBuilder.newItem(item.getItemId()).text(item.getItemName()).add();
+            listBuilder.newItem(item.getItemId())
+                    .text(item.getItemName())
+                    .add();
         }
 
         listBuilder.addPrompt();
@@ -74,9 +82,9 @@ public class OutputHandler extends JLineConfig {
             return result.get(listName).getResult();
         } catch (Exception e) {
             ioHandler.out().writeErr("Erro ao construir o Menu: ", e);
+            return "EXIT";
         }
 
-        return "EXIT";
     }
 
     public String buildMenu(ViewModel model,
@@ -91,7 +99,6 @@ public class OutputHandler extends JLineConfig {
 
 
     public String buildFileOptions(ViewModel model, int screenLength) {
-
 
         String listName = model.getTittle();
         String message = model.getTittle();
@@ -108,10 +115,13 @@ public class OutputHandler extends JLineConfig {
 
         String centerTittle = buildTitle(message, screenLength);
 
-        ConsolePrompt prompt = new ConsolePrompt(getTerminal());
+        ConsolePrompt prompt = new ConsolePrompt(terminal);
         PromptBuilder builder = prompt.getPromptBuilder();
 
-        ListPromptBuilder listBuilder = builder.createListPrompt().name(listName).message(centerTittle);
+        ListPromptBuilder listBuilder =
+                builder.createListPrompt()
+                        .name(listName)
+                        .message(centerTittle);
 
         listBuilder.newItem("EXIT").text("Voltar").add();
 
@@ -122,14 +132,14 @@ public class OutputHandler extends JLineConfig {
         }
 
         listBuilder.addPrompt();
+
         try {
             Map<String, PromptResultItemIF> result = prompt.prompt(builder.build());
             return result.get(listName).getResult();
         } catch (IOException e) {
             ioHandler.out().writeErr("Erro ao listar os arquivos: ", e);
+            return "EXIT";
         }
-
-        return "EXIT";
     }
 
 

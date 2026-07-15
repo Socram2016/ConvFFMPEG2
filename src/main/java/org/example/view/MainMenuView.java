@@ -27,12 +27,17 @@ public class MainMenuView implements View {
             case "EXIT" -> false;
             case "CONVERTER" -> {
                 MenuConversorViewModel menuConversorViewModel = new MenuConversorViewModel();
-                MenuConversorView menuConversorView = new MenuConversorView(
+                MenuConversorView menuConversorView =
+                        new MenuConversorView(
                         menuConversorViewModel,
                         screenManager);
+
                 screenManager.navigateTo(menuConversorView);
                 yield true;
             }
+            case "CONCAT" -> false;
+            case "IMPORT" -> false;
+            case "EXPORT" -> false;
             default -> {
                 ioHandler.out().writeLn("Opção invalida");
                 yield true;

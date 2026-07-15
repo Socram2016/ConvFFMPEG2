@@ -18,25 +18,32 @@ public class BasicConverterView implements View {
 
         String inputFile = ioHandler.out().buildFileOptions(basicConverterViewModel, screenLength);
 
-        String choice = ioHandler.out().buildMenu(basicConverterViewModel, screenLength);
+        String choice = "";
+
+        if (inputFile.equalsIgnoreCase("EXIT")){
+            choice = "EXIT";
+        } else {
+            choice = ioHandler.out().buildMenu(basicConverterViewModel, screenLength);
+        }
 
         return switch (choice) {
             case "EXIT" -> false;
 
             case "CHANGE_FORMAT" -> {
-                String format = "";
+                String format;
 
-                switch (basicConverterViewModel.getType(inputFile)) {
-                    case "IMAGE" -> {
-                        format = ioHandler.out().buildMenu(basicConverterViewModel.getFormats(),
-                                "FORMATS",
-                                "Escolha o formato",
-                                screenLength);
-
-                    }
-                    case "VIDEO" -> {}
-                }
-
+                format = switch (basicConverterViewModel.getType(inputFile)) {
+                    case "IMAGE" -> ioHandler.out().buildMenu(basicConverterViewModel.getImageFormats(),
+                            "FORMATS",
+                            "Escolha o formato",
+                            screenLength);
+                    case "VIDEO" -> ioHandler.out().buildMenu(basicConverterViewModel.getVideoFormats(),
+                            "FORMATS",
+                            "Escolha o formato",
+                            screenLength);
+                    default ->
+                            throw new IllegalStateException("Unexpected value: " + basicConverterViewModel.getType(inputFile));
+                };
 
                 basicConverterViewModel.changeFormat(inputFile, format);
 
