@@ -84,7 +84,6 @@ public class OutputHandler extends JLineConfig {
             ioHandler.out().writeErr("Erro ao construir o Menu: ", e);
             return "EXIT";
         }
-
     }
 
     public String buildMenu(ViewModel model,
@@ -96,7 +95,6 @@ public class OutputHandler extends JLineConfig {
                 screenLength
         );
     }
-
 
     public String buildFileOptions(ViewModel model, int screenLength) {
 

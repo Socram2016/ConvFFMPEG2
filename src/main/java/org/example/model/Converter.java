@@ -1,6 +1,7 @@
 package org.example.model;
 
 import org.example.view.util.DirectoryUtils;
+import org.example.view.util.FileUtils;
 import org.example.view.util.Handlers.IOHandler;
 
 import java.util.ArrayList;
@@ -11,11 +12,15 @@ import java.util.concurrent.CompletableFuture;
 public class Converter {
 
     public void changeImageFormat(String inputFile, String format) {
+        FileUtils fileUtils = new FileUtils();
+
+        String inputFileFormat = fileUtils.getFormat(inputFile);
+
+        if (inputFileFormat.equalsIgnoreCase(format)) return;
 
         String fileName = getFileName(inputFile);
         String fileOutput = fileName + "." + format;
         List<String> params = buildParams("IMAGE", new String[]{inputFile, fileOutput});
-
 
         CompletableFuture<Void> future = CompletableFuture.runAsync(
                 () -> convert(params));
@@ -27,6 +32,13 @@ public class Converter {
     }
 
     public void changeVideoFormat(String inputFile, String format) {
+        FileUtils fileUtils = new FileUtils();
+
+        String inputFileFormat = fileUtils.getFormat(inputFile);
+
+        if (inputFileFormat.equalsIgnoreCase(format)) return;
+
+
         String fileName = getFileName(inputFile);
         String fileOutput = fileName + "." + format;
         List<String> params = buildParams("VIDEO", new String[]{inputFile, fileOutput});
@@ -99,11 +111,13 @@ public class Converter {
     }
 
     private List<String> buildParams(String typeInput, String[] input) {
+        FileUtils fileUtils = new FileUtils();
+
         boolean isImage = typeInput.equalsIgnoreCase("IMAGE");
-        boolean outputIco = getFormat(input[input.length-1]).equalsIgnoreCase(".ico");
+        boolean outputIco = fileUtils.getFormat(input[input.length - 1]).equalsIgnoreCase("ico");
 
         boolean isVideo = typeInput.equalsIgnoreCase("VIDEO");
-        boolean output3gp = getFormat(input[input.length-1]).equalsIgnoreCase(".3gp");
+        boolean output3gp = fileUtils.getFormat(input[input.length - 1]).equalsIgnoreCase("3gp");
 
         List<String> result = new ArrayList<>();
 
@@ -130,13 +144,6 @@ public class Converter {
 
         result.addAll(List.of(input));
         return result;
-
-    }
-
-    private String getFormat(String file) {
-        StringBuilder sb = new StringBuilder(file);
-        int index = sb.lastIndexOf(".");
-        return sb.delete(0, index).toString();
     }
 
 }

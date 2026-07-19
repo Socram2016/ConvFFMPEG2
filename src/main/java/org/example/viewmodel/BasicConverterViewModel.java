@@ -9,7 +9,6 @@ import java.util.List;
 
 public class BasicConverterViewModel implements ViewModel {
 
-
     @Override
     public String getTittle() {
         return "Escolha o arquivo";
@@ -28,12 +27,12 @@ public class BasicConverterViewModel implements ViewModel {
                 .map(i -> new ListItem(i.getFormat(), i.getFormat().toUpperCase()))
                 .toList();
     }
+
     public List<ListItem> getVideoFormats() {
         return Arrays.stream(Formats.video.values())
                 .map(v -> new ListItem(v.getFormat(), v.getFormat().toUpperCase()))
                 .toList();
     }
-
 
     public void changeFormat(String inputFile, String format) {
 

@@ -2,8 +2,13 @@ package org.example.view.util;
 
 import org.example.view.util.Handlers.OutputHandler;
 
+import java.awt.Frame;
+import java.awt.FileDialog;
+import java.io.File;
+import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.util.List;
 import java.util.stream.Stream;
 
@@ -22,6 +27,83 @@ public class FileUtils {
             outputHandler.writeErr("Erro ao pegar lista de arquivos: ", e);
             return null;
         }
+    }
+
+    public void importFiles() {
+        DirectoryUtils directoryUtils = new DirectoryUtils();
+
+        FileDialog fileDialog = getFiles("Selecione um arquivo");
+
+        if (fileDialog.getFile() == null) {
+            fileDialog.dispose();
+            return;
+        }
+
+        String file = fileDialog.getFile();
+        String directory = fileDialog.getDirectory();
+        Path internalFiles = directoryUtils.getInternalFilePath();
+
+        moveFile(directory, file, String.valueOf(internalFiles));
+
+        fileDialog.dispose();
+    }
+
+    public void exportFiles() {
+        DirectoryUtils directoryUtils = new DirectoryUtils();
+
+        FileDialog fileDialog = getFiles("Selecione uma pasta");
+
+        if (fileDialog.getDirectory() == null) {
+            fileDialog.dispose();
+            return;
+        }
+
+        String destiny = fileDialog.getDirectory();
+        Path source = directoryUtils.getInternalFilePath();
+        moveAllFiles(source, destiny);
+
+        fileDialog.dispose();
+    }
+
+    private FileDialog getFiles(String message) {
+        File root = new File(System.getProperty("user.home"));
+        FileDialog fileDialog = new FileDialog((Frame) null, message, FileDialog.LOAD);
+
+        fileDialog.setDirectory(root.getAbsolutePath());
+        fileDialog.setVisible(true);
+
+        return fileDialog;
+    }
+
+    private void moveFile(String source, String file, String destiny) {
+        Path fullSourcePath = Path.of(source, file);
+        Path fullDestinyPath = Path.of(destiny, file);
+
+        try {
+            Files.move(fullSourcePath, fullDestinyPath, StandardCopyOption.REPLACE_EXISTING);
+        } catch (IOException e) {
+            outputHandler.writeErr("Erro ao importar o arquivo: ", e);
+        }
+    }
+
+    private void moveAllFiles(Path source, String destiny) {
+        try (Stream<Path> paths = Files.list(source)) {
+            paths
+                    .filter(Files::isRegularFile)
+                    .forEach(file -> {
+                        moveFile(source.toString(), file.getFileName().toString(), destiny);
+                    });
+
+        } catch (Exception e) {
+            outputHandler.writeErr("Erro ao exportar os arquivos: ", e);
+        }
+    }
+
+
+    public String getFormat(String file) {
+        StringBuilder sb = new StringBuilder(file);
+        int index = sb.lastIndexOf(".");
+        return sb.delete(0, index + 1).toString();
     }
 
 }
