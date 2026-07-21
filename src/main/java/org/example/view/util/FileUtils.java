@@ -1,5 +1,6 @@
 package org.example.view.util;
 
+import org.example.model.Formats;
 import org.example.view.util.Handlers.OutputHandler;
 
 import java.awt.Frame;
@@ -28,6 +29,22 @@ public class FileUtils {
             return null;
         }
     }
+    public List<String> getVideoFiles(Path path) {
+
+        try (Stream<Path> stream = Files.list(path)) {
+            return stream
+                    .filter(Files::isRegularFile)
+                    .map(path1 -> path1.getFileName().toString())
+                    .filter(name -> Stream.of(Formats.video.values())
+                            .anyMatch(format -> name.endsWith(format.getFormat())))
+
+                    .toList();
+        } catch (Exception e) {
+            outputHandler.writeErr("Erro ao pegar a lista de videos: ", e);
+            return null;
+        }
+    }
+
 
     public void importFiles() {
         DirectoryUtils directoryUtils = new DirectoryUtils();
@@ -90,9 +107,7 @@ public class FileUtils {
         try (Stream<Path> paths = Files.list(source)) {
             paths
                     .filter(Files::isRegularFile)
-                    .forEach(file -> {
-                        moveFile(source.toString(), file.getFileName().toString(), destiny);
-                    });
+                    .forEach(file -> moveFile(source.toString(), file.getFileName().toString(), destiny));
 
         } catch (Exception e) {
             outputHandler.writeErr("Erro ao exportar os arquivos: ", e);

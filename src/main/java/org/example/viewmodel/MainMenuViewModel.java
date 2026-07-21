@@ -1,10 +1,13 @@
 package org.example.viewmodel;
 
 import org.example.model.ListItem;
+import org.example.view.util.FileUtils;
+
 import java.util.List;
 
-public class MainMenuViewModel implements ViewModel{
-    public MainMenuViewModel() {}
+public class MainMenuViewModel implements ViewModel {
+    public MainMenuViewModel() {
+    }
 
     @Override
     public String getTittle() {
@@ -21,4 +24,15 @@ public class MainMenuViewModel implements ViewModel{
                 new ListItem("EXPORT", "Exportar")
         );
     }
+
+    public void importFile() {
+        FileUtils fileUtils = new FileUtils();
+        fileUtils.importFiles();
+    }
+
+    public void exportFiles() {
+        FileUtils fileUtils = new FileUtils();
+        fileUtils.exportFiles();
+    }
+
 }

@@ -24,6 +24,7 @@ public class Formats {
         public String getFormat() {
             return format;
         }
+
     }
 
     public enum video {

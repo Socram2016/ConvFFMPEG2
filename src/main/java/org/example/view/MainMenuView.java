@@ -2,7 +2,7 @@ package org.example.view;
 
 import org.example.Navigation.ScreenManager;
 
-import org.example.view.util.FileUtils;
+import org.example.viewmodel.BasicConcaterViewModel;
 import org.example.viewmodel.MenuConversorViewModel;
 import org.example.viewmodel.MainMenuViewModel;
 
@@ -36,18 +36,27 @@ public class MainMenuView implements View {
                 screenManager.navigateTo(menuConversorView);
                 yield true;
             }
-            case "CONCAT" -> false;
-            case "IMPORT" -> {
-                FileUtils fileUtils = new FileUtils();
-                fileUtils.importFiles();
-                yield true;
-            }
-            case "EXPORT" -> {
 
-                FileUtils fileUtils = new FileUtils();
-                fileUtils.exportFiles();
+            case "CONCAT" -> {
+                BasicConcaterViewModel basicConcaterViewModel = new BasicConcaterViewModel();
+                BasicConcaterView basicConcaterView =
+                        new BasicConcaterView(
+                                basicConcaterViewModel,
+                                screenManager);
+                screenManager.navigateTo(basicConcaterView);
+             yield true;
+            }
+
+            case "IMPORT" -> {
+                mainMenuViewModel.importFile();
                 yield true;
             }
+
+            case "EXPORT" -> {
+                mainMenuViewModel.exportFiles();
+                yield true;
+            }
+
             default -> {
                 ioHandler.out().writeLn("Opção invalida");
                 yield true;

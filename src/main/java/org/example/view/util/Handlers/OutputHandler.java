@@ -32,7 +32,7 @@ public class OutputHandler extends JLineConfig {
     public void writeErr(String err, Exception e) {
         AttributedString redText =
                 new AttributedString(err,
-                AttributedStyle.DEFAULT.foreground(AttributedStyle.RED));
+                        AttributedStyle.DEFAULT.foreground(AttributedStyle.RED));
 
         redText.println(terminal);
         terminal.writer().println(e.getMessage());
@@ -96,14 +96,19 @@ public class OutputHandler extends JLineConfig {
         );
     }
 
-    public String buildFileOptions(ViewModel model, int screenLength) {
+    public String buildFileOptions(ViewModel model, int screenLength, String type) {
 
         String listName = model.getTittle();
         String message = model.getTittle();
         DirectoryUtils directoryUtils = new DirectoryUtils();
         FileUtils fileUtils = new FileUtils();
+        List<String> files;
 
-        List<String> files = fileUtils.getAllFiles(directoryUtils.getInternalFilePath());
+        if (type.equalsIgnoreCase("v")) {
+            files = fileUtils.getVideoFiles(directoryUtils.getInternalFilePath());
+        } else {
+            files = fileUtils.getAllFiles(directoryUtils.getInternalFilePath());
+        }
 
         boolean directoryEmpty = files.isEmpty();
 
@@ -138,6 +143,10 @@ public class OutputHandler extends JLineConfig {
             ioHandler.out().writeErr("Erro ao listar os arquivos: ", e);
             return "EXIT";
         }
+    }
+
+    public String buildFileOptions(ViewModel model, int screenLength) {
+        return buildFileOptions(model, screenLength, "");
     }
 
 
